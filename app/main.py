@@ -8,7 +8,7 @@ from starlette.middleware.sessions import SessionMiddleware
 from app.config import get_settings
 from app.dependencies import LoginRequiredRedirect, build_login_redirect_url
 from app.middleware import IdleSessionTimeoutMiddleware
-from app.routers import accounts, pages, store
+from app.routers import accounts, carts, orders, pages, store
 
 
 @asynccontextmanager
@@ -51,6 +51,8 @@ def create_app() -> FastAPI:
     app.include_router(pages.router)
     app.include_router(store.router)
     app.include_router(accounts.router)
+    app.include_router(carts.router)
+    app.include_router(orders.router)
     return app
 
 
