@@ -83,8 +83,10 @@ ecommerce_fastapi/
 6. Start the development server:
 
    ```bash
-   fastapi dev app/main.py
+   uvicorn app.main:app --reload
    ```
+
+   *(Alternatively, `fastapi dev app/main.py` also works for local development.)*
 
    - Storefront: `http://127.0.0.1:8000/`
    - Admin panel: `http://127.0.0.1:8000/admin/`
@@ -104,8 +106,12 @@ ecommerce_fastapi/
   python scripts/cleanup_orphan_media.py
   ```
 
-- **Production run**:
+- **Production run (behind a reverse proxy such as Nginx)**:
 
   ```bash
-  fastapi run app/main.py --host 0.0.0.0 --port 8000
+  # With PostgreSQL (DB_ENGINE=postgresql)
+  uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 4 --proxy-headers --forwarded-allow-ips="*"
+
+  # With SQLite (keep --workers 1 to avoid SQLite write-lock contention)
+  uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1 --proxy-headers --forwarded-allow-ips="*"
   ```
