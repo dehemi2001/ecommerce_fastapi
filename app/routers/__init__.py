@@ -1,3 +1,3 @@
-from app.routers import pages, store
+from app.routers import accounts, pages, store
 
-__all__ = ["pages", "store"]
+__all__ = ["accounts", "pages", "store"]

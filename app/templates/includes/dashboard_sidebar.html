@@ -1,0 +1,12 @@
+<aside class="col-md-3">
+    <ul class="list-group">
+        <a class="list-group-item {% if request.url.path in ['/accounts/', '/accounts/dashboard/'] %}active{% endif %}" href="/accounts/dashboard/">Dashboard</a>
+        <a class="list-group-item {% if '/my_orders/' in request.url.path %}active{% endif %}" href="/accounts/my_orders/">My Orders</a>
+        <a class="list-group-item {% if '/edit_profile/' in request.url.path %}active{% endif %}" href="/accounts/edit_profile/">Edit Profile</a>
+        <a class="list-group-item {% if '/change_password/' in request.url.path %}active{% endif %}" href="/accounts/change_password/">Change Password</a>
+    </ul>
+    <br>
+    <a class="btn btn-light btn-block" href="/accounts/logout/">
+        <i class="fa fa-power-off"></i> <span class="text">Log out</span>
+    </a>
+</aside>
