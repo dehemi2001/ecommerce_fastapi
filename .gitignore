@@ -1,0 +1,34 @@
+# Legacy reference project (remove once migration is complete)
+ecommerce_django/
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Database & uploads
+*.db
+*.sqlite3
+media/
+
+# Environments
+.env
+.venv/
+env/
+venv/
+ENV/
+
+# Testing & caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+
+# IDEs
+.vscode/
+.idea/
+*.swp
