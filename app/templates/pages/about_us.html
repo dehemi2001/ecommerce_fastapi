@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="section-content padding-y bg">
+    <div class="container">
+        <h2 class="mb-4">About Us</h2>
+        <div class="row">
+            <div class="col-md-12">
+                {{ (company.about_us if company else '') | safe }}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

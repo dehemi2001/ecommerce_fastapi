@@ -1,0 +1,9 @@
+{% if price is not none %}
+<var class="price h4" id="product-price" hx-swap-oob="true">LKR {{ price }}</var>
+{% endif %}
+<div id="stockStatus" class="mb-3">
+    <h5 class="{{ status_class }}">{{ message }}</h5>
+</div>
+<button type="submit" class="btn btn-primary" id="addToCartButton" {% if not can_add %}disabled{% endif %}>
+    <span class="text">Add to Cart</span> <i class="fas fa-shopping-cart"></i>
+</button>

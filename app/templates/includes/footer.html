@@ -1,0 +1,63 @@
+<footer class="section-footer border-top bg-dark text-white">
+    <div class="container">
+        <section class="footer-top padding-y py-4">
+            <div class="row">
+                <aside class="col-md-5 col-12 mb-4 mb-md-0">
+                    <article class="pr-md-4">
+                        <h5 class="title text-white">{{ company.name if company else 'Ecommerce Store' }}</h5>
+                        <p class="text-muted mt-3">{{ company.description if company else '' }}</p>
+                        <ul class="list-inline mt-3">
+                            <li class="list-inline-item"><a class="btn btn-icon btn-light" href="{{ company.facebook_url if company and company.facebook_url else '#' }}"><i class="fab fa-facebook-f"></i></a></li>
+                            <li class="list-inline-item"><a class="btn btn-icon btn-light" href="{{ company.twitter_url if company and company.twitter_url else '#' }}"><i class="fab fa-twitter"></i></a></li>
+                            <li class="list-inline-item"><a class="btn btn-icon btn-light" href="{{ company.instagram_url if company and company.instagram_url else '#' }}"><i class="fab fa-instagram"></i></a></li>
+                        </ul>
+                    </article>
+                </aside>
+                <aside class="col-md-2 col-6 mb-4 mb-md-0">
+                    <h6 class="title text-white">Quick Links</h6>
+                    <ul class="list-unstyled text-muted footer-links">
+                        <li><a href="/store/" class="text-muted">Our Store</a></li>
+                        <li><a href="/about-us/" class="text-muted">About Us</a></li>
+                        <li><a href="/contact-us/" class="text-muted">Contact Us</a></li>
+                    </ul>
+                </aside>
+                <aside class="col-md-2 col-6 mb-4 mb-md-0">
+                    <h6 class="title text-white">Account</h6>
+                    <ul class="list-unstyled text-muted footer-links">
+                        <li><a href="/accounts/dashboard/" class="text-muted">Dashboard</a></li>
+                        <li><a href="/accounts/my_orders/" class="text-muted">My Orders</a></li>
+                        <li><a href="/cart/" class="text-muted">Shopping Cart</a></li>
+                    </ul>
+                </aside>
+                <aside class="col-md-3 col-12">
+                    <h6 class="title text-white">Store Information</h6>
+                    <ul class="list-unstyled text-muted footer-links">
+                        <li class="mb-2"><i class="fa fa-map-marker mr-2"></i> {{ company.address if company else '' }}</li>
+                        <li class="mb-2"><i class="fa fa-envelope mr-2"></i> {{ company.email if company else '' }}</li>
+                        <li class="mb-2"><i class="fa fa-phone mr-2"></i> {{ company.phone if company else '' }}</li>
+                    </ul>
+                </aside>
+            </div>
+        </section>
+
+        <section class="footer-bottom border-top border-secondary py-3">
+            <div class="row align-items-center">
+                <div class="col-md-5 col-12 mb-2 mb-md-0">
+                    <p class="text-muted mb-0">&copy; 2026 {{ company.name if company else 'Solid Computers' }}. All rights reserved.</p>
+                </div>
+                <div class="col-md-4 col-12 mb-2 mb-md-0">
+                    <ul class="list-inline mb-0 footer-bottom-links">
+                        <li class="list-inline-item"><a href="/terms-and-conditions/" class="text-muted">Terms &amp; Conditions</a></li>
+                        <li class="list-inline-item text-secondary">|</li>
+                        <li class="list-inline-item"><a href="/privacy-policy/" class="text-muted">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 col-12 text-md-right text-muted">
+                    <i class="fab fa-lg fa-cc-visa mr-2"></i>
+                    <i class="fab fa-lg fa-cc-paypal mr-2"></i>
+                    <i class="fab fa-lg fa-cc-mastercard"></i>
+                </div>
+            </div>
+        </section>
+    </div>
+</footer>

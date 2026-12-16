@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="section-intro padding-y-sm">
+    <div class="container">
+        <div class="intro-banner-wrap">
+            {% if company and company.cover_image %}
+                <img src="{{ company.cover_image_url }}" class="img-fluid rounded" alt="{{ company.name }}">
+            {% else %}
+                <img src="/static/images/banners/cover.jpg" class="img-fluid rounded" alt="Store Banner">
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="section-name padding-y-sm">
+    <div class="container">
+        {% if categories_products %}
+            {% for category, products in categories_products.items() %}
+            <div class="category-section">
+                <div class="category-header">
+                    <div class="category-image">
+                        {% if category.cat_image %}
+                            <img src="{{ category.cat_image_url }}" alt="{{ category.category_name }}">
+                        {% else %}
+                            <div class="category-image-placeholder">{{ category.category_name[0] if category.category_name else '?' }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-title">{{ category.category_name }}</h3>
+                        <a href="{{ category.get_url() }}" class="category-link">View all <i class="fa fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="row">
+                    {% for product in products %}
+                    <div class="col-md-3">
+                        <div class="card card-product-grid">
+                            <a href="{{ product.get_url() }}" class="img-wrap">
+                                {% if product.image_url %}
+                                <img src="{{ product.image_url }}" alt="{{ product.product_name }}">
+                                {% endif %}
+                            </a>
+                            <figcaption class="info-wrap">
+                                <a href="{{ product.get_url() }}" class="title">{{ product.product_name }}</a>
+                                <div class="price mt-1">LKR {{ product.price }}</div>
+                                <div class="rating-star">
+                                    <span>
+                                        {% set avg = product.average_review %}
+                                        {% for n in [1, 2, 3, 4, 5] %}
+                                        <i class="fa fa-star{% if avg < (n - 0.5) %}-o{% elif avg < n %}-half-o{% endif %}" aria-hidden="true"></i>
+                                        {% endfor %}
+                                    </span>
+                                </div>
+                            </figcaption>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-center text-muted">No products available at the moment.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

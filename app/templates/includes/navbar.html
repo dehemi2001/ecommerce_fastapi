@@ -1,0 +1,99 @@
+<header class="section-header">
+    <nav class="navbar p-md-0 navbar-expand-sm navbar-light border-bottom bg-light">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarTop4"
+                aria-controls="navbarTop4" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarTop4">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link"> English </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link"> LKR </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    {% if user and (user.is_admin or user.is_staff or user.is_superadmin) %}
+                    <li><a href="/admin/" class="nav-link text-primary font-weight-bold"><i class="fa fa-shield"></i> Admin</a></li>
+                    {% endif %}
+                    {% if company and company.email %}
+                    <li><a href="mailto:{{ company.email }}" class="nav-link"> <i class="fa fa-envelope"></i> Email </a></li>
+                    {% endif %}
+                    {% if company and company.phone %}
+                    <li><a href="tel:{{ company.phone }}" class="nav-link"> <i class="fa fa-phone"></i> Call us </a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="header-main border-bottom py-2 bg-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-2 col-md-12 col-12">
+                    <a href="/" class="brand-wrap">
+                        {% if company and company.logo %}
+                            <img class="logo" src="{{ company.logo_url }}" style="max-height: 90px;" alt="{{ company.name }}">
+                        {% else %}
+                            <img class="logo" src="/static/images/logo3.png" style="max-height: 90px;" alt="{{ company.name if company else 'Store' }}">
+                        {% endif %}
+                    </a>
+                </div>
+                <div class="col-lg col-md-12 col-12 flex-grow-0 ml-lg-4">
+                    <div class="category-wrap dropdown d-inline-block">
+                        <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">
+                            <i class="fa fa-bars"></i> All category
+                        </button>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item" href="/store/">All Products</a>
+                            {% for category in links %}
+                            <a class="dropdown-item" href="{{ category.get_url() }}">{{ category.category_name }}</a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                <a href="/store/" class="btn btn-outline-primary mx-2 store-btn">Store</a>
+                <div class="col-12 col-md-6 col-lg">
+                    <form action="/store/search/" class="search" method="GET">
+                        <div class="input-group w-100 border rounded-pill overflow-hidden">
+                            <input type="text" class="form-control border-0" placeholder="Search for products..."
+                                name="keyword" value="{{ keyword if keyword is defined else '' }}">
+                            <div class="input-group-append">
+                                <button class="btn btn-primary" type="submit">
+                                    <i class="fa fa-search"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="col-lg-3 col-sm-6 col-8 order-2 order-lg-3">
+                    <div class="d-flex justify-content-end mb-3 mb-lg-0">
+                        {% if not user %}
+                        <div class="widget-header icontext">
+                            <div class="icon"><i class="fa fa-user-circle-o fa-lg text-primary"></i></div>
+                            <div class="text">
+                                <span class="text-muted small">Welcome guest!</span>
+                                <div> <a href="/accounts/login/">Sign in</a> | <a href="/accounts/register/">Register</a> </div>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="widget-header icontext">
+                            <div class="icon"><i class="fa fa-user fa-lg text-primary"></i></div>
+                            <div class="text">
+                                <span class="text-muted small">Welcome {{ user.first_name }}!</span>
+                                <div> <a href="/accounts/dashboard/">Dashboard</a> | <a href="/accounts/logout/">Logout</a> </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                        <a href="/cart/" class="widget-header pl-3 ml-2">
+                            <div class="icon icon-sm rounded-circle border"><i class="fa fa-shopping-cart"></i></div>
+                            <span id="nav-cart-count" class="badge badge-pill badge-danger notify">{{ cart_count }}</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</header>

@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="section-pagetop bg">
+    <div class="container">
+        {% if is_search %}
+        <h2 class="title-page">Search Result</h2>
+        {% else %}
+        <h2 class="title-page">{{ company.name if company else 'Store' }}</h2>
+        {% endif %}
+    </div>
+</section>
+
+<section class="section-content padding-y">
+    <div class="container">
+        <div class="row">
+            <aside class="col-md-3">
+                <form method="get"
+                      action="{{ request.url.path }}"
+                      hx-get="{{ request.url.path }}"
+                      hx-target="#product-results"
+                      hx-push-url="true"
+                      hx-trigger="change from:input[type=checkbox], submit">
+                    {% if keyword %}
+                    <input type="hidden" name="keyword" value="{{ keyword }}">
+                    {% endif %}
+                    <div class="card">
+                        <a href="/store/" class="btn btn-sm btn-outline-secondary btn-block mb-3">Reset Filters</a>
+                        <article class="filter-group">
+                            <header class="card-header">
+                                <a href="#" data-toggle="collapse" data-target="#collapse_1" aria-expanded="true">
+                                    <i class="icon-control fa fa-chevron-down"></i>
+                                    <h6 class="title">Categories</h6>
+                                </a>
+                            </header>
+                            <div class="filter-content collapse show" id="collapse_1">
+                                <div class="card-body">
+                                    <ul class="list-menu">
+                                        <li>
+                                            <a href="/store/{% if filter_query %}?{{ filter_query }}{% endif %}"
+                                               class="{% if not active_category %}active font-weight-bold text-primary{% endif %}">
+                                                All Products
+                                            </a>
+                                        </li>
+                                        {% for category in links %}
+                                        <li>
+                                            <a href="{{ category.get_url() }}{% if filter_query %}?{{ filter_query }}{% endif %}"
+                                               class="{% if category.slug == active_category %}active font-weight-bold text-primary{% endif %}">
+                                                {{ category.category_name }}
+                                            </a>
+                                        </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </div>
+                        </article>
+
+                        {% for attribute in attributes %}
+                        <article class="filter-group">
+                            <header class="card-header">
+                                <a href="#" data-toggle="collapse" data-target="#collapse_attr_{{ attribute.id }}" aria-expanded="true">
+                                    <i class="icon-control fa fa-chevron-down"></i>
+                                    <h6 class="title">{{ attribute.name }}</h6>
+                                </a>
+                            </header>
+                            <div class="filter-content collapse show" id="collapse_attr_{{ attribute.id }}">
+                                <div class="card-body">
+                                    {% for value in attribute.used_values %}
+                                    <label class="checkbox-btn">
+                                        <input type="checkbox"
+                                               name="attr_{{ attribute.id }}"
+                                               value="{{ value.id }}"
+                                               {% if value.id in attribute.selected_ids %}checked{% endif %}>
+                                        <span class="btn btn-light"> {{ value.value }} </span>
+                                    </label>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </article>
+                        {% endfor %}
+
+                        <article class="filter-group">
+                            <header class="card-header">
+                                <a href="#" data-toggle="collapse" data-target="#collapse_3" aria-expanded="true">
+                                    <i class="icon-control fa fa-chevron-down"></i>
+                                    <h6 class="title">Price range</h6>
+                                </a>
+                            </header>
+                            <div class="filter-content collapse show" id="collapse_3">
+                                <div class="card-body">
+                                    <div class="form-row">
+                                        <div class="form-group col-md-6">
+                                            <label>Min</label>
+                                            <input type="number" name="min_price" class="form-control" placeholder="LKR 0" value="{{ min_price or '' }}">
+                                        </div>
+                                        <div class="form-group text-right col-md-6">
+                                            <label>Max</label>
+                                            <input type="number" name="max_price" class="form-control" placeholder="LKR 2000+" value="{{ max_price or '' }}">
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-block btn-primary">Apply</button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </form>
+            </aside>
+
+            <main class="col-md-9" id="product-results">
+                {% include 'store/partials/product_grid.html' %}
+            </main>
+        </div>
+    </div>
+</section>
+{% endblock %}
