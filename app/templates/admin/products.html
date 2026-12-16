@@ -1,0 +1,64 @@
+{% extends 'admin/admin_base.html' %}
+{% block title %}Products{% endblock %}
+{% block heading %}Products{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <form class="form-inline" method="GET" action="/admin/products/">
+        <input type="text" name="q" value="{{ q }}" class="form-control form-control-sm mr-2" placeholder="Search products...">
+        <select name="deleted" class="form-control form-control-sm mr-2">
+            <option value="all" {% if show_deleted == 'all' %}selected{% endif %}>All</option>
+            <option value="no" {% if show_deleted == 'no' %}selected{% endif %}>Active only</option>
+            <option value="yes" {% if show_deleted == 'yes' %}selected{% endif %}>Soft deleted</option>
+        </select>
+        <button type="submit" class="btn btn-sm btn-secondary">Filter</button>
+    </form>
+    <a href="/admin/products/new/" class="btn btn-sm btn-primary"><i class="fas fa-plus"></i> Add Product</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Min Price</th>
+                    <th>Available</th>
+                    <th>Deleted</th>
+                    <th class="text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                <tr class="{% if product.is_deleted %}table-secondary{% endif %}">
+                    <td>{% if product.image_url %}<img src="{{ product.image_url }}" class="thumb-img" alt="">{% else %}-{% endif %}</td>
+                    <td><a href="/admin/products/{{ product.id }}/">{{ product.product_name }}</a></td>
+                    <td>{{ product.category.category_name if product.category else '-' }}</td>
+                    <td>LKR {{ product.price }}</td>
+                    <td>{% if product.is_available %}<span class="badge badge-success">Yes</span>{% else %}<span class="badge badge-secondary">No</span>{% endif %}</td>
+                    <td>{% if product.is_deleted %}<span class="badge badge-danger">Deleted</span>{% else %}<span class="badge badge-light">No</span>{% endif %}</td>
+                    <td class="text-right">
+                        <a href="/admin/products/{{ product.id }}/" class="btn btn-sm btn-outline-primary">Edit</a>
+                        {% if product.is_deleted %}
+                        <form action="/admin/products/{{ product.id }}/restore/" method="POST" class="d-inline">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                            <button class="btn btn-sm btn-success" type="submit">Restore</button>
+                        </form>
+                        {% else %}
+                        <form action="/admin/products/{{ product.id }}/soft-delete/" method="POST" class="d-inline">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                            <button class="btn btn-sm btn-outline-danger" type="submit">Soft Delete</button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="7" class="text-center text-muted py-4">No products found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

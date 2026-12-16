@@ -1,0 +1,98 @@
+{% extends 'admin/admin_base.html' %}
+{% block title %}{{ product.product_name if product else 'New Product' }}{% endblock %}
+{% block heading %}{{ 'Edit Product' if product else 'New Product' }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-7">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header"><strong>Product Details</strong></div>
+            <div class="card-body">
+                <form action="/admin/products/save/" method="POST" enctype="multipart/form-data">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    {% if product %}<input type="hidden" name="id" value="{{ product.id }}">{% endif %}
+                    <div class="form-group">
+                        <label>Product Name</label>
+                        <input type="text" name="product_name" class="form-control" value="{{ product.product_name if product else '' }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Slug <small class="text-muted">(auto if blank)</small></label>
+                        <input type="text" name="slug" class="form-control" value="{{ product.slug if product else '' }}">
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select name="category_id" class="form-control" required>
+                            {% for cat in categories %}
+                            <option value="{{ cat.id }}" {% if product and product.category_id == cat.id %}selected{% endif %}>{{ cat.category_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea name="description" rows="4" class="form-control">{{ product.description if product else '' }}</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Main Image</label>
+                        <input type="file" name="images" class="form-control-file" accept="image/*">
+                        {% if product and product.image_url %}
+                        <img src="{{ product.image_url }}" class="mt-2 rounded border" style="max-height:100px;" alt="">
+                        {% endif %}
+                    </div>
+                    <div class="form-group form-check">
+                        <input type="checkbox" name="is_available" class="form-check-input" id="isAvail" {% if not product or product.is_available %}checked{% endif %}>
+                        <label class="form-check-label" for="isAvail">Is Available</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Product</button>
+                    <a href="/admin/products/" class="btn btn-light">Back</a>
+                    {% if product %}
+                    <a href="/admin/configurations/?product_id={{ product.id }}" class="btn btn-outline-info float-right">Manage Configurations</a>
+                    {% endif %}
+                </form>
+            </div>
+        </div>
+    </div>
+
+    {% if product %}
+    <div class="col-md-5">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header"><strong>Product Gallery ({{ product.gallery | length }})</strong></div>
+            <div class="card-body">
+                <form action="/admin/products/{{ product.id }}/gallery/add/" method="POST" enctype="multipart/form-data" class="form-inline mb-3">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <input type="file" name="image" class="form-control-file mr-2" accept="image/*" required>
+                    <button type="submit" class="btn btn-sm btn-primary mt-2">Upload</button>
+                </form>
+                <div class="d-flex flex-wrap">
+                    {% for img in product.gallery %}
+                    <div class="mr-2 mb-2 text-center border p-1 rounded">
+                        <img src="{{ img.image_url }}" style="width:72px;height:72px;object-fit:cover;" alt=""><br>
+                        <form action="/admin/products/{{ product.id }}/gallery/{{ img.id }}/delete/" method="POST" class="mt-1">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                            <button type="submit" class="btn btn-xs btn-outline-danger py-0 px-1" style="font-size:11px;">Delete</button>
+                        </form>
+                    </div>
+                    {% else %}
+                    <p class="text-muted small mb-0">No gallery images yet.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-header"><strong>Reviews ({{ product.reviews | length }})</strong></div>
+            <div class="card-body">
+                {% for r in product.reviews %}
+                <div class="border-bottom pb-2 mb-2">
+                    <strong>{{ r.subject or '(No subject)' }}</strong> — {{ r.rating }}/5
+                    <div class="small text-muted">{{ r.user.email if r.user else 'User' }}</div>
+                    <p class="mb-0 small">{{ r.review }}</p>
+                </div>
+                {% else %}
+                <p class="text-muted small mb-0">No reviews yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

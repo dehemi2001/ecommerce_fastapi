@@ -1,0 +1,81 @@
+{% extends 'admin/admin_base.html' %}
+{% block title %}Order #{{ order.order_number }}{% endblock %}
+{% block heading %}Order #{{ order.order_number }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-5 mb-4">
+        <div class="card shadow-sm mb-3">
+            <div class="card-header"><strong>Update Status</strong></div>
+            <div class="card-body">
+                <form action="/admin/orders/{{ order.id }}/status/" method="POST" class="form-inline">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <select name="status" class="form-control mr-2">
+                        {% for st in statuses %}
+                        <option value="{{ st }}" {% if order.status == st %}selected{% endif %}>{{ st }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" class="btn btn-primary">Save Status</button>
+                </form>
+                <small class="text-muted d-block mt-2">Changing status to Accepted, Completed, or Cancelled automatically emails an updated invoice to {{ order.email }}.</small>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-header"><strong>Customer &amp; Payment</strong></div>
+            <div class="card-body">
+                <p class="mb-1"><strong>{{ order.full_name }}</strong></p>
+                <p class="mb-1">{{ order.full_address }}</p>
+                <p class="mb-1">{{ order.city }}, {{ order.state }}, {{ order.country }}</p>
+                <p class="mb-1">{{ order.email }} | {{ order.phone }}</p>
+                {% if order.order_note %}<p class="mb-1"><strong>Note:</strong> {{ order.order_note }}</p>{% endif %}
+                <hr>
+                <p class="mb-1"><strong>Total:</strong> LKR {{ order.order_total }}</p>
+                {% if order.payment %}
+                <p class="mb-1"><strong>Payment ID:</strong> {{ order.payment.payment_id }}</p>
+                <p class="mb-1"><strong>Method:</strong> {{ order.payment.payment_method }} ({{ order.payment.status }})</p>
+                {% if order.payment.usd_amount %}<p class="mb-0"><strong>USD Amount:</strong> ${{ order.payment.usd_amount }}</p>{% endif %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-7 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-header"><strong>Ordered Products ({{ order.items | length }})</strong></div>
+            <div class="table-responsive">
+                <table class="table mb-0">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Qty</th>
+                            <th>Unit Price</th>
+                            <th>Line Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in order.items %}
+                        <tr>
+                            <td>
+                                <strong>{{ item.product.product_name if item.product else item.product_id }}</strong>
+                                <div class="small text-muted">
+                                    {% for av in item.attribute_values %}
+                                    {{ av.attribute.name }}: {{ av.value }}{% if not loop.last %}, {% endif %}
+                                    {% endfor %}
+                                </div>
+                            </td>
+                            <td>{{ item.quantity }}</td>
+                            <td>LKR {{ item.product_price }}</td>
+                            <td>LKR {{ item.line_total }}</td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="4" class="text-center text-muted py-3">No items recorded.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <a href="/admin/orders/" class="btn btn-light mt-3">Back to Orders</a>
+    </div>
+</div>
+{% endblock %}

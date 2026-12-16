@@ -1,0 +1,38 @@
+{% extends 'admin/admin_base.html' %}
+{% block title %}Payments{% endblock %}
+{% block heading %}Payments{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Payment ID</th>
+                    <th>User</th>
+                    <th>Method</th>
+                    <th>Amount (LKR)</th>
+                    <th>USD Amount</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in payments %}
+                <tr>
+                    <td><code>{{ p.payment_id }}</code></td>
+                    <td>{{ p.user.email if p.user else p.user_id }}</td>
+                    <td>{{ p.payment_method }}</td>
+                    <td>LKR {{ p.amount_paid }}</td>
+                    <td>{{ ('$ ' ~ p.usd_amount) if p.usd_amount else '-' }}</td>
+                    <td><span class="badge badge-info">{{ p.status }}</span></td>
+                    <td>{{ p.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="7" class="text-center text-muted py-4">No payments yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'admin/admin_base.html' %}
+{% block title %}Attributes{% endblock %}
+{% block heading %}Attributes &amp; Values{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <form action="/admin/attributes/add/" method="POST" class="form-inline">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="text" name="name" class="form-control mr-2" placeholder="New Attribute (e.g. Color, Storage)" required>
+            <button type="submit" class="btn btn-primary">Add Attribute</button>
+        </form>
+    </div>
+</div>
+
+<div class="row">
+    {% for attr in attributes %}
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-header"><strong>{{ attr.name }}</strong></div>
+            <div class="card-body">
+                <form action="/admin/attributes/{{ attr.id }}/values/add/" method="POST" class="form-inline mb-3">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <input type="text" name="value" class="form-control form-control-sm mr-2" placeholder="Add value..." required>
+                    <button type="submit" class="btn btn-sm btn-outline-primary">Add Value</button>
+                </form>
+                <ul class="list-group list-group-flush">
+                    {% for av in attr.values %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-1">
+                        <span>{{ av.value }}</span>
+                        <form action="/admin/attributes/values/{{ av.id }}/delete/" method="POST" class="d-inline">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                            <button type="submit" class="btn btn-sm btn-link text-danger py-0">Remove</button>
+                        </form>
+                    </li>
+                    {% else %}
+                    <li class="list-group-item text-muted small px-0">No values yet.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

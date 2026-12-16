@@ -1,0 +1,85 @@
+{% extends 'admin/admin_base.html' %}
+{% block title %}Company Settings{% endblock %}
+{% block heading %}Company Settings (Singleton){% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form action="/admin/company/" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label>Company Name</label>
+                    <input type="text" name="name" class="form-control" value="{{ company_obj.name if company_obj else '' }}" required>
+                </div>
+                <div class="form-group col-md-6">
+                    <label>Email</label>
+                    <input type="email" name="email" class="form-control" value="{{ company_obj.email if company_obj else '' }}">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label>Phone</label>
+                    <input type="text" name="phone" class="form-control" value="{{ company_obj.phone if company_obj else '' }}">
+                </div>
+                <div class="form-group col-md-6">
+                    <label>Open Hours</label>
+                    <input type="text" name="open_hours" class="form-control" value="{{ company_obj.open_hours if company_obj else '' }}">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Address</label>
+                <textarea name="address" rows="2" class="form-control">{{ company_obj.address if company_obj else '' }}</textarea>
+            </div>
+            <div class="form-group">
+                <label>Short Description</label>
+                <textarea name="description" rows="2" class="form-control">{{ company_obj.description if company_obj else '' }}</textarea>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-4">
+                    <label>Facebook URL</label>
+                    <input type="url" name="facebook_url" class="form-control" value="{{ company_obj.facebook_url if company_obj else '' }}">
+                </div>
+                <div class="form-group col-md-4">
+                    <label>Twitter URL</label>
+                    <input type="url" name="twitter_url" class="form-control" value="{{ company_obj.twitter_url if company_obj else '' }}">
+                </div>
+                <div class="form-group col-md-4">
+                    <label>Instagram URL</label>
+                    <input type="url" name="instagram_url" class="form-control" value="{{ company_obj.instagram_url if company_obj else '' }}">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label>Logo</label>
+                    <input type="file" name="logo" class="form-control-file" accept="image/*">
+                    {% if company_obj and company_obj.logo %}
+                    <img src="{{ company_obj.logo_url }}" class="mt-2 border rounded p-1" style="max-height:60px;" alt="Logo">
+                    {% endif %}
+                </div>
+                <div class="form-group col-md-6">
+                    <label>Cover Image</label>
+                    <input type="file" name="cover_image" class="form-control-file" accept="image/*">
+                    {% if company_obj and company_obj.cover_image %}
+                    <img src="{{ company_obj.cover_image_url }}" class="mt-2 border rounded" style="max-height:80px;" alt="Cover">
+                    {% endif %}
+                </div>
+            </div>
+            <hr>
+            <div class="form-group">
+                <label>About Us (HTML supported)</label>
+                <textarea name="about_us" rows="4" class="form-control">{{ company_obj.about_us if company_obj else '' }}</textarea>
+            </div>
+            <div class="form-group">
+                <label>Terms &amp; Conditions (HTML supported)</label>
+                <textarea name="terms_conditions" rows="4" class="form-control">{{ company_obj.terms_conditions if company_obj else '' }}</textarea>
+            </div>
+            <div class="form-group">
+                <label>Privacy Policy (HTML supported)</label>
+                <textarea name="privacy_policy" rows="4" class="form-control">{{ company_obj.privacy_policy if company_obj else '' }}</textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Company Settings</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

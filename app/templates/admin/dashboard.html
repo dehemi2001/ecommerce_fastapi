@@ -1,0 +1,75 @@
+{% extends 'admin/admin_base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block heading %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card border-left-primary shadow-sm">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase">Products</div>
+                <h3 class="mb-0">{{ stats.products }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase">Categories</div>
+                <h3 class="mb-0">{{ stats.categories }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase">Orders</div>
+                <h3 class="mb-0">{{ stats.orders }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase">Revenue (LKR)</div>
+                <h3 class="mb-0">{{ stats.revenue | lkr }}</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <strong>Recent Orders</strong>
+        <a href="/admin/orders/" class="btn btn-sm btn-outline-primary">View All</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Order #</th>
+                    <th>Customer</th>
+                    <th>Total</th>
+                    <th>Payment</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in recent_orders %}
+                <tr>
+                    <td><a href="/admin/orders/{{ order.id }}/">{{ order.order_number }}</a></td>
+                    <td>{{ order.full_name }}</td>
+                    <td>LKR {{ order.order_total }}</td>
+                    <td>{{ order.payment.payment_method if order.payment else 'N/A' }}</td>
+                    <td><span class="badge badge-info">{{ order.status_display }}</span></td>
+                    <td>{{ order.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" class="text-center text-muted py-4">No orders yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

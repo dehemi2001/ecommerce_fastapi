@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>{% block title %}Admin{% endblock %} | {{ company.name if company else 'Ecommerce Admin' }}</title>
+    <link href="/static/css/bootstrap.css" rel="stylesheet" type="text/css">
+    <link href="/static/fonts/fontawesome/css/all.min.css" rel="stylesheet" type="text/css">
+    <script src="/static/js/jquery-2.0.0.min.js"></script>
+    <script src="/static/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+    <style>
+        body { background-color: #f4f6f9; }
+        .admin-sidebar { min-height: 100vh; background: #1e293b; color: #e2e8f0; }
+        .admin-sidebar .nav-link { color: #cbd5e1; padding: 0.65rem 1rem; border-radius: 0.35rem; margin-bottom: 2px; }
+        .admin-sidebar .nav-link:hover, .admin-sidebar .nav-link.active { background: #334155; color: #ffffff; }
+        .admin-sidebar .nav-link i { width: 22px; }
+        .thumb-img { width: 40px; height: 40px; object-fit: cover; border-radius: 4px; border: 1px solid #dee2e6; }
+        .avatar-img { width: 34px; height: 34px; object-fit: cover; border-radius: 50%; }
+    </style>
+</head>
+<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+<div class="container-fluid">
+    <div class="row">
+        <nav class="col-md-2 d-none d-md-block admin-sidebar py-3">
+            <div class="px-2 mb-4">
+                <h5 class="text-white mb-0">{{ company.name if company else 'Store Admin' }}</h5>
+                <small class="text-muted">FastAPI Admin</small>
+            </div>
+            <ul class="nav flex-column px-1">
+                <li class="nav-item"><a class="nav-link {% if request.url.path == '/admin/' %}active{% endif %}" href="/admin/"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link {% if '/admin/categories' in request.url.path %}active{% endif %}" href="/admin/categories/"><i class="fas fa-folder"></i> Categories</a></li>
+                <li class="nav-item"><a class="nav-link {% if '/admin/products' in request.url.path %}active{% endif %}" href="/admin/products/"><i class="fas fa-box"></i> Products</a></li>
+                <li class="nav-item"><a class="nav-link {% if '/admin/attributes' in request.url.path %}active{% endif %}" href="/admin/attributes/"><i class="fas fa-tags"></i> Attributes</a></li>
+                <li class="nav-item"><a class="nav-link {% if '/admin/configurations' in request.url.path %}active{% endif %}" href="/admin/configurations/"><i class="fas fa-sliders-h"></i> Configurations</a></li>
+                <li class="nav-item"><a class="nav-link {% if '/admin/orders' in request.url.path %}active{% endif %}" href="/admin/orders/"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+                <li class="nav-item"><a class="nav-link {% if '/admin/payments' in request.url.path %}active{% endif %}" href="/admin/payments/"><i class="fas fa-credit-card"></i> Payments</a></li>
+                <li class="nav-item"><a class="nav-link {% if '/admin/accounts' in request.url.path %}active{% endif %}" href="/admin/accounts/"><i class="fas fa-users"></i> Accounts</a></li>
+                <li class="nav-item"><a class="nav-link {% if '/admin/company' in request.url.path %}active{% endif %}" href="/admin/company/"><i class="fas fa-building"></i> Company</a></li>
+                <li class="nav-item mt-3 pt-3 border-top border-secondary"><a class="nav-link" href="/"><i class="fas fa-store"></i> View Storefront</a></li>
+                <li class="nav-item"><a class="nav-link" href="/accounts/logout/"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </nav>
+
+        <main class="col-md-10 ml-sm-auto px-4 py-4">
+            <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                <h4 class="mb-0">{% block heading %}Dashboard{% endblock %}</h4>
+                <span class="text-muted small">Signed in as <strong>{{ user.email }}</strong></span>
+            </div>
+            {% include 'includes/alerts.html' %}
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</div>
+</body>
+</html>

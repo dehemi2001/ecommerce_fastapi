@@ -1,0 +1,98 @@
+{% extends 'admin/admin_base.html' %}
+{% block title %}Categories{% endblock %}
+{% block heading %}Categories{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header"><strong>{{ 'Edit Category' if editing else 'Add Category' }}</strong></div>
+            <div class="card-body">
+                <form action="/admin/categories/save/" method="POST" enctype="multipart/form-data">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    {% if editing %}<input type="hidden" name="id" value="{{ editing.id }}">{% endif %}
+                    <div class="form-group">
+                        <label>Category Name</label>
+                        <input type="text" name="category_name" class="form-control" value="{{ editing.category_name if editing else '' }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Slug <small class="text-muted">(auto if blank)</small></label>
+                        <input type="text" name="slug" class="form-control" value="{{ editing.slug if editing else '' }}">
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea name="description" rows="2" class="form-control">{{ editing.description if editing else '' }}</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Image</label>
+                        <input type="file" name="cat_image" class="form-control-file" accept="image/*">
+                        {% if editing and editing.cat_image %}
+                        <img src="{{ editing.cat_image_url }}" class="thumb-img mt-2" alt="Current">
+                        {% endif %}
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Save Category</button>
+                    {% if editing %}<a href="/admin/categories/" class="btn btn-light btn-block">Cancel</a>{% endif %}
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <strong>All Categories ({{ categories | length }})</strong>
+                <div class="btn-group btn-group-sm">
+                    <a href="/admin/categories/?deleted=all" class="btn btn-outline-secondary {% if show_deleted == 'all' %}active{% endif %}">All</a>
+                    <a href="/admin/categories/?deleted=no" class="btn btn-outline-secondary {% if show_deleted == 'no' %}active{% endif %}">Active</a>
+                    <a href="/admin/categories/?deleted=yes" class="btn btn-outline-secondary {% if show_deleted == 'yes' %}active{% endif %}">Soft Deleted</a>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Slug</th>
+                            <th>Status</th>
+                            <th class="text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for cat in categories %}
+                        <tr class="{% if cat.is_deleted %}table-secondary{% endif %}">
+                            <td>{% if cat.cat_image %}<img src="{{ cat.cat_image_url }}" class="thumb-img" alt="">{% else %}-{% endif %}</td>
+                            <td>{{ cat.category_name }}</td>
+                            <td><code>{{ cat.slug }}</code></td>
+                            <td>
+                                {% if cat.is_deleted %}
+                                <span class="badge badge-danger">Deleted</span>
+                                {% else %}
+                                <span class="badge badge-success">Active</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-right">
+                                <a href="/admin/categories/?edit={{ cat.id }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                                {% if cat.is_deleted %}
+                                <form action="/admin/categories/{{ cat.id }}/restore/" method="POST" class="d-inline">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                    <button class="btn btn-sm btn-success" type="submit">Restore</button>
+                                </form>
+                                {% else %}
+                                <form action="/admin/categories/{{ cat.id }}/soft-delete/" method="POST" class="d-inline">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                    <button class="btn btn-sm btn-outline-danger" type="submit">Soft Delete</button>
+                                </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="5" class="text-center text-muted py-4">No categories found.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
