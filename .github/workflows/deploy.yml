@@ -61,8 +61,16 @@ jobs:
             alembic upgrade head
 
             sudo systemctl restart uvicorn_ecommerce
-            sleep 2
             sudo systemctl is-active --quiet uvicorn_ecommerce
-            curl -fsS -o /dev/null http://127.0.0.1:8005/
-            echo "Deployment succeeded!"
+
+            for i in $(seq 1 15); do
+              if curl -fsS -o /dev/null http://127.0.0.1:8005/; then
+                echo "Deployment succeeded! App is healthy on port 8005."
+                exit 0
+              fi
+              sleep 2
+            done
+
+            echo "Health check failed after 30s."
+            exit 1
           EOF
