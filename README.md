@@ -68,17 +68,14 @@ ecommerce_fastapi/
    alembic upgrade head
    ```
 
-5. Either **migrate existing data & media** from `ecommerce_django`:
+5. Seed catalog data (Company, Categories, Attributes, Products, Configurations, Gallery) and create a superuser:
 
    ```bash
-   python scripts/migrate_from_django.py --reset
-   ```
-
-   Or **create a fresh superuser**:
-
-   ```bash
+   python -m app.seed
    python scripts/create_superuser.py
    ```
+
+   *(Alternatively, migrate full legacy data & media from `ecommerce_django` with `python scripts/migrate_from_django.py --reset`.)*
 
 6. Start the development server:
 
