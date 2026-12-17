@@ -1,5 +1,6 @@
 from functools import lru_cache
 from pathlib import Path
+from urllib.parse import quote_plus
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -51,8 +52,10 @@ class Settings(BaseSettings):
         if self.database_url_override:
             return self.database_url_override
         if self.db_engine == "postgresql":
+            user = quote_plus(self.db_user)
+            password = quote_plus(self.db_password)
             return (
-                f"postgresql+asyncpg://{self.db_user}:{self.db_password}"
+                f"postgresql+asyncpg://{user}:{password}"
                 f"@{self.db_host}:{self.db_port}/{self.db_name}"
             )
         return f"sqlite+aiosqlite:///{self.sqlite_path.as_posix()}"
