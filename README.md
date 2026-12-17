@@ -51,9 +51,9 @@ ecommerce_fastapi/
 2. Install dependencies:
 
    ```bash
+   pip install -r requirements.txt
+   # Optional: test tools (pytest, pytest-asyncio)
    pip install -e ".[dev]"
-   # For PostgreSQL support:
-   pip install -e ".[dev,postgres]"
    ```
 
 3. Configure `.env`:
